@@ -1,3 +1,10 @@
+## [7.0.3](https://github.com/tenantcloud/laravel-json-api/compare/v7.0.2...v7.0.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* Fail validation for array include, sort and fields | tenantcloud/home.tenantcloud.com[#6791](https://github.com/tenantcloud/laravel-json-api/issues/6791) ([2bd89e0](https://github.com/tenantcloud/laravel-json-api/commit/2bd89e07dfc8b6ce899bca53045185b17f79b39c))
+
 ## [7.0.2](https://github.com/tenantcloud/laravel-json-api/compare/v7.0.1...v7.0.2) (2026-10-21)
 
 
