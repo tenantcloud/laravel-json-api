@@ -137,7 +137,17 @@ class JsonApiFieldsRuleTest extends TestCase
 		$this->assertSame(["The requested schema not valid: {$wrongSchema}"], $errors);
 	}
 
-	private function validate(JsonApiFieldsRule $rule, string $value, ?string $schema = null): array
+	public function testArrayValueFailsValidation(): void
+	{
+		$schema = $this->getNonPublicProperty(resolve(TestUserSchema::class), 'resourceType');
+		$fields = array_keys(resolve(TestUserSchema::class)->getAttributes());
+
+		$errors = $this->validate(new JsonApiFieldsRule($this->faker->word), $fields, $schema);
+
+		$this->assertSame("The requested fields format is not valid: {$schema}", head($errors));
+	}
+
+	private function validate(JsonApiFieldsRule $rule, mixed $value, ?string $schema = null): array
 	{
 		$schema ??= $this->getNonPublicProperty(resolve(TestUserSchema::class), 'resourceType');
 

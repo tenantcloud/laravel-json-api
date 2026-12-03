@@ -17,6 +17,8 @@ class JsonApiSortRule implements Rule
 {
 	private array $wrongSorts = [];
 
+	private bool $notString = false;
+
 	public function __construct(
 		private array $availableSorts,
 		private string $apiUrl
@@ -24,10 +26,17 @@ class JsonApiSortRule implements Rule
 
 	/**
 	 * @param string $attribute
-	 * @param string $sort
+	 * @param mixed  $sort
 	 */
 	public function passes($attribute, $sort): bool
 	{
+		// sort[]=foo comes as an array: fail validation instead of a TypeError in explode().
+		if (!is_string($sort)) {
+			$this->notString = true;
+
+			return false;
+		}
+
 		$sorts = $this->prepareSorts($sort);
 
 		$validatedSorts = array_intersect($this->availableSorts, $sorts);
@@ -51,6 +60,10 @@ class JsonApiSortRule implements Rule
 
 	public function message(): string
 	{
+		if ($this->notString) {
+			return 'The requested sorts must be a comma-separated string.';
+		}
+
 		return 'The requested sorts are not valid: ' . implode(', ', $this->wrongSorts);
 	}
 
