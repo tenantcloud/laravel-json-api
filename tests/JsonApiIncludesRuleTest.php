@@ -41,7 +41,16 @@ class JsonApiIncludesRuleTest extends TestCase
 		$this->assertSame("The requested includes are not valid: {$wrongInclude}", head($errors));
 	}
 
-	private function validate(JsonApiIncludesRule $rule, string $value): array
+	public function testArrayValueFailsValidation(): void
+	{
+		$value = Str::random(10);
+
+		$errors = $this->validate(new JsonApiIncludesRule([$value], $this->faker->word), [$value]);
+
+		$this->assertSame('The requested includes must be a comma-separated string.', head($errors));
+	}
+
+	private function validate(JsonApiIncludesRule $rule, mixed $value): array
 	{
 		return validator(
 			[

@@ -42,7 +42,16 @@ class JsonApiSortsRuleTest extends TestCase
 		$this->assertSame("The requested sorts are not valid: {$wrongSort}", head($errors));
 	}
 
-	private function validate(JsonApiSortRule $rule, string $value): array
+	public function testArrayValueFailsValidation(): void
+	{
+		$value = Str::random(10);
+
+		$errors = $this->validate(new JsonApiSortRule([$value], $this->faker->word), [$value]);
+
+		$this->assertSame('The requested sorts must be a comma-separated string.', head($errors));
+	}
+
+	private function validate(JsonApiSortRule $rule, mixed $value): array
 	{
 		return validator(
 			[

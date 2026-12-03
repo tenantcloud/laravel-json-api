@@ -15,6 +15,8 @@ class JsonApiIncludesRule implements Rule
 {
 	private array $wrongIncludes = [];
 
+	private bool $notString = false;
+
 	public function __construct(
 		private array $availableIncludes,
 		private string $apiUrl
@@ -25,6 +27,13 @@ class JsonApiIncludesRule implements Rule
 	 */
 	public function passes($attribute, $include): bool
 	{
+		// include[]=foo comes as an array: fail validation instead of a TypeError in explode().
+		if (!is_string($include)) {
+			$this->notString = true;
+
+			return false;
+		}
+
 		$include = array_filter_empty(explode(',', $include));
 
 		$validatedIncludes = array_intersect($this->availableIncludes, $include);
@@ -46,6 +55,10 @@ class JsonApiIncludesRule implements Rule
 
 	public function message(): string
 	{
+		if ($this->notString) {
+			return 'The requested includes must be a comma-separated string.';
+		}
+
 		return 'The requested includes are not valid: ' . implode(', ', $this->wrongIncludes);
 	}
 }

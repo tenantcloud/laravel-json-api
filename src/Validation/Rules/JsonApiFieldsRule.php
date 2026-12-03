@@ -25,6 +25,14 @@ class JsonApiFieldsRule implements Rule
 	 */
 	public function passes($attribute, $fields): bool
 	{
+		// fields[tag][]=name comes as an array: fail validation instead of a TypeError in explode().
+		if (!is_string($fields)) {
+			$this->wrongFields = [Str::afterLast($attribute, '.')];
+			$this->errorType = 'fields format is';
+
+			return false;
+		}
+
 		$schemaName = Str::afterLast($attribute, '.');
 
 		$schema = app(JsonApiRegistry::class)->getSchema($schemaName);
