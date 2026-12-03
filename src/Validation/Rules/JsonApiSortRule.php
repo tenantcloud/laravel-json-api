@@ -26,7 +26,6 @@ class JsonApiSortRule implements Rule
 
 	/**
 	 * @param string $attribute
-	 * @param mixed  $sort
 	 */
 	public function passes($attribute, $sort): bool
 	{

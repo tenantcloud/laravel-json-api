@@ -24,7 +24,6 @@ class JsonApiIncludesRule implements Rule
 
 	/**
 	 * @param string $attribute
-	 * @param mixed  $include
 	 */
 	public function passes($attribute, $include): bool
 	{
